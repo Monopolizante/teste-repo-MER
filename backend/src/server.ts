@@ -1,5 +1,5 @@
 import express from "express"
-
+import {clientesRouter} from './routers/clientesRouter'
 const app = express()
 const port = 3000
 

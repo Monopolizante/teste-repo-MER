@@ -1,3 +1,4 @@
+import { clientesRepository } from "../repositories/clientesRepository";
 
 class ClientesServices {
     async getAll(){
@@ -6,4 +7,4 @@ class ClientesServices {
     }
 }
 
-export const clientesServices = ClientesServices
+export const clientesServices = new ClientesServices()

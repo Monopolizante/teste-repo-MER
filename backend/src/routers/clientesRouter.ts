@@ -1,6 +1,7 @@
 import Router from "express"
+import { clientesController } from "../controllers/clientesController";
 
-const clientesRouter = Router() 
+export const clientesRouter = Router() 
 
 
 clientesRouter.get("/", clientesController.getAll)
