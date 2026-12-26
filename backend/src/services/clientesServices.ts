@@ -1,7 +1,8 @@
+import { retornoClientes } from "../interfaces/clientesInterface";
 import { clientesRepository } from "../repositories/clientesRepository";
 
 class ClientesServices {
-    async getAll(){
+    async getAll(): Promise<retornoClientes[]>{
         const data = await clientesRepository.getAll()
         return data
     }
