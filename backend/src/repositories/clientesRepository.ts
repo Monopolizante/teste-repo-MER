@@ -3,7 +3,7 @@ import { retornoClientes } from '../interfaces/clientesInterface';
 
 class ClientesRepository {
     async getAll(){
-        const data = knex<retornoClientes[]>("clientes").select("nome, email, perfil, telefone")
+        const data = knex<retornoClientes[]>("clientes").select("id_cliente, nome, email, perfil, telefone")
         return data
     }
 }
