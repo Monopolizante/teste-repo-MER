@@ -48,6 +48,10 @@ class ClientesServices {
         const data = await clientesRepository.update(infoCliente)
         return data
     }
+    async delete(idCliente: string): Promise<string>{
+        const data = await clientesRepository.delete(idCliente)
+        return data
+    }
 }
 
 export const clientesServices = new ClientesServices()

@@ -24,6 +24,10 @@ class ClientesRepository {
         }
         return data
     }
+    async delete(idCliente: string){
+        await knex("clientes").delete().where({id_cliente: idCliente})
+        return "Usuário deletado com sucesso"
+    }
 }
 
 export const clientesRepository = new ClientesRepository()
