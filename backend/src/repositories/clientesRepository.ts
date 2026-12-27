@@ -6,6 +6,10 @@ class ClientesRepository {
         const data = await knex<retornoClientes[]>("clientes").select("id_cliente, nome, email, perfil, telefone")
         return data
     }
+    async getSenha(email: string){
+        const [senha] = await knex("clientes").select("senha").where({email: email})
+        return senha
+    }
     async create(infoCliente: createClientes){
         const [data] = await knex<retornoClientes>("clientes").insert(infoCliente).returning("*")
         if(!data){

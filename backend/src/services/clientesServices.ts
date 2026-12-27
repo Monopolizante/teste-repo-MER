@@ -1,20 +1,48 @@
-import { createClientes, retornoClientes } from "../interfaces/clientesInterface";
+import jwt  from 'jsonwebtoken';
+import { createClientes, loginClientes, retornoClientes } from "../interfaces/clientesInterface";
 import { clientesRepository } from "../repositories/clientesRepository";
 import 'dotenv/config'
 import bcrypt from 'bcrypt'
 
 class ClientesServices {
+    private async gerarToken(infoCliente: retornoClientes): Promise<string>{
+        const JWT_SECRET = process.env.JWT_SECRET
+        if(!JWT_SECRET){
+            throw new Error("JWT_SECRET não configurado") 
+        }
+        const token = jwt.sign({
+            id_cliente: infoCliente.id_cliente,
+            nome: infoCliente.nome,
+            email: infoCliente.email,
+            perfil: infoCliente.perfil
+        }, JWT_SECRET, {
+            expiresIn: "1h"
+        })
+        return token
+        /* const emailCliente = infoCliente.email
+        const senhaCliente = infoCliente.senha
+        const senhaDoBanco = await clientesRepository.getSenha(emailCliente)
+        const verificado = await bcrypt.compare(senhaCliente, senhaDoBanco)
+        if (!verificado){
+            throw new Error("Senha errada, tente novamente")
+        } */
+        
+    }
     async getAll(): Promise<retornoClientes[]>{
         const data = await clientesRepository.getAll()
         return data
     }
-    async create(infoCliente: createClientes): Promise<retornoClientes> {
+    async create(infoCliente: createClientes): Promise<{token: string}> {
         const senhaNormal = infoCliente.senha
         const SALT_ROUNDS = Number(process.env.SALT_ROUNDS)
         const senhaCriptografada = await bcrypt.hash(senhaNormal, SALT_ROUNDS)
         
         const data = await clientesRepository.create({...infoCliente, senha: senhaCriptografada})
-        return data
+        const token = await this.gerarToken(data)
+        
+        return {
+            token
+        }
     }   
 }
 

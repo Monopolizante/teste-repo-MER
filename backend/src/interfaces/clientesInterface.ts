@@ -10,3 +10,8 @@ export interface createClientes {
     email: string,
     senha: string,
 }
+
+export interface loginClientes{
+    email: string,
+    senha: string
+}
