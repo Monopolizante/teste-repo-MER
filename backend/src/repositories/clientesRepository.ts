@@ -1,9 +1,16 @@
 import {knex} from '../connection/knexconnection'
-import { retornoClientes } from '../interfaces/clientesInterface';
+import { createClientes, retornoClientes } from '../interfaces/clientesInterface';
 
 class ClientesRepository {
     async getAll(){
-        const data = knex<retornoClientes[]>("clientes").select("id_cliente, nome, email, perfil, telefone")
+        const data = await knex<retornoClientes[]>("clientes").select("id_cliente, nome, email, perfil, telefone")
+        return data
+    }
+    async create(infoCliente: createClientes){
+        const [data] = await knex<retornoClientes>("clientes").insert(infoCliente).returning("*")
+        if(!data){
+            throw new Error("Erro no servidor, cliente não foi registrado")
+        }
         return data
     }
 }

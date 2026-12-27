@@ -4,3 +4,9 @@ export interface retornoClientes {
     email: string,
     perfil: string,
 }
+
+export interface createClientes {
+    nome: string,
+    email: string,
+    senha: string,
+}
