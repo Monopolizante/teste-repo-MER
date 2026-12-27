@@ -43,7 +43,11 @@ class ClientesServices {
         return {
             token
         }
-    }   
+    }
+    async update(infoCliente: createClientes): Promise<retornoClientes>{
+        const data = await clientesRepository.update(infoCliente)
+        return data
+    }
 }
 
 export const clientesServices = new ClientesServices()

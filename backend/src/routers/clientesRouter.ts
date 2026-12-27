@@ -7,3 +7,4 @@ export const clientesRouter = Router()
 
 clientesRouter.get("/", clientesController.getAll)
 clientesRouter.post("/", authCheck, clientesController.create)
+clientesRouter.patch("/", authCheck, clientesController.update)
