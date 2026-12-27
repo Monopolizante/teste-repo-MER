@@ -3,7 +3,13 @@ import { createClientes, retornoClientes } from '../interfaces/clientesInterface
 
 class ClientesRepository {
     async getAll(){
-        const data = await knex<retornoClientes[]>("clientes").select("id_cliente, nome, email, perfil, telefone")
+        const data = await knex<retornoClientes[]>("clientes").select(
+            "id_cliente",
+            "nome_cliente",
+            "email",
+            "perfil",
+            "telefone"
+        )
         return data
     }
     async getSenha(email: string){

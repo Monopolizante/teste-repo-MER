@@ -5,6 +5,7 @@ import { createClientes, retornoClientes } from '../interfaces/clientesInterface
 class ClientesController {
     async getAll(req: Request, res: Response): Promise<Response> {
         try {
+            console.log("Laodas")
             const data = await clientesServices.getAll()
             return res.status(200).json(data)
         } catch (error) {
