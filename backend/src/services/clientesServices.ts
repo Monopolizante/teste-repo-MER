@@ -53,7 +53,12 @@ class ClientesServices {
         }
     }
     async update(infoCliente: createClientes): Promise<retornoClientes>{
-        const data = await clientesRepository.update(infoCliente)
+        const SALT_ROUNDS = Number(process.env.SALT_ROUNDS)
+        const senhaCriptografada = await bcrypt.hash(infoCliente.senha, SALT_ROUNDS)
+        const data = await clientesRepository.update({
+            ...infoCliente,
+            senha: senhaCriptografada
+        })
         return data
     }
     async delete(idCliente: string): Promise<string>{

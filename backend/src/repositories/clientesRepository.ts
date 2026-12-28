@@ -8,7 +8,6 @@ class ClientesRepository {
             "nome_cliente",
             "email",
             "perfil",
-            "telefone"
         )
         return data
     }
@@ -28,9 +27,9 @@ class ClientesRepository {
         return data
     }
     async update(infoCliente: createClientes){
-        const [data] = await knex<retornoClientes>("clientes").insert(infoCliente).where({email: infoCliente.email}).returning("*")
+        const [data] = await knex<retornoClientes>("clientes").update(infoCliente).where({email: infoCliente.email}).returning("*")
         if(!data){
-            throw new Error("Erro no servidor, cliente não foi registrado")
+            throw new Error("Cliente não encontrado")
         }
         return data
     }
