@@ -21,6 +21,7 @@ class ClientesRepository {
     }
     async create(infoCliente: createClientes){
         const [data] = await knex<retornoClientes>("clientes").insert(infoCliente).returning("*")
+        console.log(data)
         if(!data){
             throw new Error("Erro no servidor, cliente não foi registrado")
         }

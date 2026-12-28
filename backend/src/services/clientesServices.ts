@@ -12,7 +12,7 @@ class ClientesServices {
         }
         const token = jwt.sign({
             id_cliente: infoCliente.id_cliente,
-            nome: infoCliente.nome,
+            nome: infoCliente.nome_cliente,
             email: infoCliente.email,
             perfil: infoCliente.perfil
         }, JWT_SECRET, {
@@ -34,7 +34,7 @@ class ClientesServices {
         } 
         const token = await this.gerarToken({
             id_cliente: infoDoBanco.id_cliente,
-            nome:infoDoBanco.nome_cliente,
+            nome_cliente:infoDoBanco.nome_cliente,
             email: infoDoBanco.email,
             perfil: infoDoBanco.perfil
         })

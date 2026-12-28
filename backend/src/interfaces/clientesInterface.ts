@@ -10,12 +10,12 @@ export interface tudoClientes {
 
 export interface retornoClientes {
     id_cliente: string
-    nome: string,
+    nome_cliente: string,
     email: string,
     perfil: string,
 }
 export interface createClientes {
-    nome: string,
+    nome_cliente: string,
     email: string,
     senha: string,
 }
