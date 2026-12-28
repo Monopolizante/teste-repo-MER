@@ -1,15 +1,23 @@
 import {type Request, type Response} from 'express'
 import {clientesServices} from '../services/clientesServices'
-import { createClientes, retornoClientes } from '../interfaces/clientesInterface';
+import { createClientes, loginClientes, retornoClientes } from '../interfaces/clientesInterface';
 
 class ClientesController {
     async getAll(req: Request, res: Response): Promise<Response> {
         try {
-            console.log("Laodas")
             const data = await clientesServices.getAll()
             return res.status(200).json(data)
         } catch (error) {
             return res.status(500).json(error)
+        }
+    }
+    async login(req:Request<{}, {}, loginClientes>, res: Response): Promise<Response> {
+        try {
+            const loginInfo = req.body
+            const data = await clientesServices.login(loginInfo)
+            return res.status(200).json(data)
+        } catch (error) {
+            return res.status(401).json(error)
         }
     }
     async create(req: Request<{}, {}, createClientes>, res:Response): Promise<Response>{

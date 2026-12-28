@@ -19,18 +19,26 @@ class ClientesServices {
             expiresIn: "1h"
         })
         return token
-        /* const emailCliente = infoCliente.email
-        const senhaCliente = infoCliente.senha
-        const senhaDoBanco = await clientesRepository.getSenha(emailCliente)
-        const verificado = await bcrypt.compare(senhaCliente, senhaDoBanco)
-        if (!verificado){
-            throw new Error("Senha errada, tente novamente")
-        } */
-        
     }
     async getAll(): Promise<retornoClientes[]>{
         const data = await clientesRepository.getAll()
         return data
+    }
+    async login(loginInfo: loginClientes): Promise<{token: string}> {
+        const emailCliente = loginInfo.email
+        const senhaCliente = loginInfo.senha
+        const infoDoBanco = await clientesRepository.getByEmail(emailCliente)
+        const verificado = await bcrypt.compare(senhaCliente, infoDoBanco.senha)
+        if (!verificado){
+            throw new Error("Senha errada, tente novamente")
+        } 
+        const token = await this.gerarToken({
+            id_cliente: infoDoBanco.id_cliente,
+            nome:infoDoBanco.nome_cliente,
+            email: infoDoBanco.email,
+            perfil: infoDoBanco.perfil
+        })
+        return {token}
     }
     async create(infoCliente: createClientes): Promise<{token: string}> {
         const senhaNormal = infoCliente.senha
@@ -52,6 +60,7 @@ class ClientesServices {
         const data = await clientesRepository.delete(idCliente)
         return data
     }
+
 }
 
 export const clientesServices = new ClientesServices()

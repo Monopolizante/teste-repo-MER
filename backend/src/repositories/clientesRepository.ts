@@ -1,5 +1,5 @@
 import {knex} from '../connection/knexconnection'
-import { createClientes, retornoClientes } from '../interfaces/clientesInterface';
+import { createClientes, retornoClientes, tudoClientes } from '../interfaces/clientesInterface';
 
 class ClientesRepository {
     async getAll(){
@@ -12,9 +12,12 @@ class ClientesRepository {
         )
         return data
     }
-    async getSenha(email: string){
-        const [senha] = await knex("clientes").select("senha").where({email: email})
-        return senha
+    async getByEmail(emailCliente: string){
+        const [data] = await knex<tudoClientes>("clientes").select("*").where({email: emailCliente})
+        if(!data){
+            throw new Error("Conta não existente")
+        }
+        return data
     }
     async create(infoCliente: createClientes){
         const [data] = await knex<retornoClientes>("clientes").insert(infoCliente).returning("*")
